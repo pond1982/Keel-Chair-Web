@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEEL Mk III · ฉบับปรับขนาด (155 กก. / 180 ซม.) · แผ่นที่ 07</title>
+<style>
+  :root{
+    --vellum:#E7ECEA; --grid:#C9D6D3; --ink:#1F3038; --ink-soft:#46585F;
+    --teak:#BE8A4C; --teak-deep:#8F6130; --cane:#DCC38B; --red:#C2442D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, var(--grid) 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, var(--grid) 31px 32px),
+      var(--vellum);
+    color:var(--ink);
+    font-family:Charter, Georgia, 'Sukhumvit Set','Thonburi','Leelawadee UI','Noto Sans Thai', Tahoma, serif;
+    font-size:17.5px; line-height:1.66;
+  }
+  .sheet{max-width:1000px;margin:0 auto;padding:28px 20px 72px}
+  .stamp{font-family:'HelveticaNeue-CondensedBold','Helvetica Neue Condensed','Arial Narrow','Helvetica Neue',Arial,'Sukhumvit Set','Leelawadee UI','Noto Sans Thai',Tahoma,sans-serif;
+    font-weight:700;letter-spacing:.02em}
+  .stamp.en{text-transform:uppercase;letter-spacing:.05em}
+  .data{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.02em}
+  .kf{color:var(--red);font-family:'Sukhumvit Set','Leelawadee UI','Noto Sans Thai',Tahoma,'Arial Narrow',sans-serif;font-weight:700}
+
+  header.head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+  h1{font-size:clamp(46px,10vw,88px);line-height:.86;letter-spacing:.02em}
+  h1 span{color:var(--red)}
+  .tagline{margin-top:10px;color:var(--ink-soft);font-size:1.02rem}
+  .titleblock{border:1.5px solid var(--ink);background:var(--vellum);min-width:258px}
+  .titleblock div{display:flex;justify-content:space-between;gap:18px;padding:5px 10px;border-bottom:1px solid var(--ink)}
+  .titleblock div:last-child{border-bottom:none}
+  .titleblock b{font-weight:400;color:var(--ink-soft)}
+  .titleblock span{text-align:right}
+
+  .readfirst{border:1.5px solid var(--ink);background:var(--ink);color:var(--vellum);margin-top:22px;padding:16px 18px}
+  .readfirst h2{font-size:1.12rem;margin-bottom:8px;color:#F0B9AC}
+  .readfirst p{font-size:.96rem;margin-bottom:9px}
+  .readfirst p:last-child{margin-bottom:0}
+  .readfirst b{color:#fff;font-weight:700}
+
+  h2.sec{margin:38px 0 4px;font-size:1.5rem;letter-spacing:.01em;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+  .lead{color:var(--ink-soft);margin:10px 0 14px}
+  p{margin-bottom:13px}
+  .note{font-size:.94rem;color:var(--ink-soft);border-left:2px solid var(--red);padding:2px 0 2px 12px;margin:14px 0}
+
+  .plate{border:1.5px solid var(--ink);background:var(--vellum);margin:18px 0;position:relative}
+  .plate-label{position:absolute;top:0;left:0;background:var(--ink);color:var(--vellum);padding:4px 12px;font-size:.72rem;z-index:3}
+  .plate svg{display:block;width:100%;height:auto}
+  .plate-foot{border-top:1px solid var(--ink);padding:9px 13px;font-size:.74rem;color:var(--ink-soft)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.twocol{grid-template-columns:1fr}}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem;border:1.5px solid var(--ink);background:var(--vellum);margin:8px 0 6px}
+  caption{text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--ink);font-size:.82rem;font-weight:700}
+  th,td{padding:7px 11px;border-bottom:1px solid var(--grid);vertical-align:top;text-align:left}
+  thead th{font-size:.74rem;color:var(--ink-soft);font-weight:700}
+  td.q{font-family:ui-monospace,'SF Mono',Menlo,monospace;color:var(--red);white-space:nowrap}
+  td.dim{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.82rem;white-space:nowrap}
+  td.old{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--red);font-family:ui-monospace,'SF Mono',monospace;font-size:.8rem}
+  td.new{color:var(--red);font-weight:700;font-family:ui-monospace,'SF Mono',monospace;font-size:.82rem}
+  tbody tr:last-child td{border-bottom:none}
+  .grp td{background:#dfe6e4;font-weight:700;font-size:.78rem;color:var(--ink)}
+
+  ol.steps{list-style:none;counter-reset:s;margin:10px 0 6px;padding:0}
+  ol.steps>li{counter-increment:s;position:relative;padding:6px 0 12px 46px;border-bottom:1px dashed var(--grid)}
+  ol.steps>li:last-child{border-bottom:none}
+  ol.steps>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:5px;
+    font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.8rem;color:var(--red);font-weight:700;
+    border:1.5px solid var(--red);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+  ol.steps b{font-weight:700}
+
+  footer{margin-top:48px;border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-soft);font-size:.86rem}
+
+  @media print{
+    body{background:#fff}.sheet{max-width:none;padding:0}
+    h2.sec{break-before:page;break-after:avoid}h2.sec:first-of-type{break-before:avoid}
+    .plate,table,ol.steps>li,.readfirst{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div>
+      <h1 class="stamp en">KEEL <span>XL</span></h1>
+      <p class="tagline">ฉบับปรับขนาดเฉพาะบุคคล — เสริมโครงสร้างสำหรับผู้ใช้ <b>155 กก. · สูง 180 ซม.</b></p>
+    </div>
+    <div class="titleblock" aria-label="ข้อมูลแบบ">
+      <div><b>โครงการ</b><span>KEEL — เก้าอี้โยกทำงาน</span></div>
+      <div><b>แผ่นที่</b><span>07 · ฉบับปรับขนาด</span></div>
+      <div><b>ฐานจาก</b><span>Mk III · ไม้จริง</span></div>
+      <div><b>รับน้ำหนัก</b><span>ออกแบบเผื่อ ~300 กก.</span></div>
+      <div><b>เวลาสร้าง</b><span>70–90 ชม.</span></div>
+      <div><b>วันที่</b><span>13 มิ.ย. 2026</span></div>
+    </div>
+  </header>
+
+  <div class="readfirst">
+    <h2 class="stamp">อ่านก่อนลงมือ — เรื่องน้ำหนักที่ต้องพูดตรง ๆ</h2>
+    <p>น้ำหนัก <b>155 กก.</b> มากกว่าค่าที่เก้าอี้ทั่วไปออกแบบรับไว้ <b>เกือบสองเท่า</b> และเมื่อรวมแรงตอนนั่งลงกระแทก (อาจถึง 1.5–2 เท่าชั่วขณะ) กับแรงโยก ค่าพีคอาจขึ้นไปราว <b>300 กก.</b> เก้าอี้ตัวนี้สร้างให้รับได้อย่างปลอดภัย แต่ต้อง <b>เสริมโครงสร้างจริง</b> ไม่ใช่แค่ขยายขนาด</p>
+    <p>สามอย่างที่เปลี่ยน: ชิ้นไม้ <b>หนาขึ้น 30–50%</b>, ข้อต่อ <b>ใหญ่ขึ้นและตอกลิ่ม</b>, และ <b>เพิ่มคานยึด (stretcher) แบบตัว H</b> ที่ฐาน เพื่อกันการบิดโยกตัว ข้อต่อที่สำคัญที่สุดคือ <b>เดือยเสาหลังที่เสียบลงฐานโยก</b> — จุดนี้ห้ามทำให้บางเด็ดขาด และควรเผื่อทางเสริมเหล็กไว้ด้วย (ดูหมวด 4)</p>
+    <p>ขอบอกตามตรง: ผมประเมินด้วยหลักวิศวกรรมเชิงสัดส่วน ไม่ได้คำนวณ FEA ฉะนั้นถ้าจะให้มั่นใจที่น้ำหนักนี้ ให้ <b>over-build ข้อต่อวิกฤต</b> และทดลองนั่งกดทดสอบก่อนใช้งานจริง ส่วนที่นั่ง ผมแนะนำ <b>ไม้จริงแกะแอ่ง</b> มากกว่าแบบสาน (เหตุผลในหมวด 6)</p>
+  </div>
+
+  <!-- ============== 1 · FIT ============== -->
+  <h2 class="sec stamp">1 · ขนาดที่ปรับให้พอดีตัว (สูง 180 ซม.)</h2>
+  <p class="lead">เก้าอี้สูง 180 ซม. ต้องการที่นั่งสูงขึ้น กว้างขึ้น และฐานกว้างขึ้นเพื่อความมั่นคง ตัวเลขด้านล่างเป็นจุดตั้งต้น ปรับ ±10 มม. ตามสรีระและความสูงโต๊ะได้</p>
+  <table>
+    <caption>ขนาดสำหรับผู้ใช้ — 180 ซม. / 155 กก.</caption>
+    <thead><tr><th>มิติ</th><th>ค่าเดิม (Size M)</th><th>ปรับเป็น</th><th>เหตุผล</th></tr></thead>
+    <tbody>
+      <tr><td>ความสูงที่นั่ง (ขอบหน้า)</td><td class="old">440</td><td class="new">465 มม.</td><td>≈ ความสูงใต้เข่า (popliteal) ของคนสูง 180</td></tr>
+      <tr><td>ความกว้างที่นั่ง</td><td class="old">460</td><td class="new">540 มม.</td><td>รองรับสะโพกที่กว้างขึ้น (ขยายได้ถึง 560)</td></tr>
+      <tr><td>ความลึกที่นั่ง</td><td class="old">420</td><td class="new">440 มม.</td><td>ต้นขายาวขึ้น แต่เว้นหลังเข่าไม่ให้กด</td></tr>
+      <tr><td>จุดสูงสุดคานพิงหลัง (เหนือที่นั่ง)</td><td class="old">~215</td><td class="new">~220 มม.</td><td>หนุนเอวให้ตรงกับหลังส่วนล่าง (รวม ≈ 685 มม.)</td></tr>
+      <tr><td>มุมพิงหลัง</td><td class="old">100°</td><td class="new">~102°</td><td>เอนพักหลังได้นานขึ้นเล็กน้อย</td></tr>
+      <tr><td>ระยะฐานโยก (track, ศก.–ศก.)</td><td class="old">~490</td><td class="new">~560 มม.</td><td>ฐานกว้าง = มั่นคงขึ้นมากสำหรับน้ำหนักมาก</td></tr>
+      <tr><td>โต๊ะที่เข้าคู่</td><td class="old">730</td><td class="new">~745–750 มม.</td><td>ระยะที่นั่ง–โต๊ะ ~280 มม. พิมพ์งานสบาย</td></tr>
+    </tbody>
+  </table>
+  <p class="note">หมายเหตุระยะลอดโต๊ะ: ที่ความสูงนี้ ยอดคานพิงหลัง (~685) จะลอดใต้โต๊ะ ~745 ได้เฉียดฉิว ถ้าโต๊ะมีคิ้ว/ลิ้นชักหนา อาจลอดไม่สุด — วัดใต้โต๊ะจริงก่อน หรือลดยอดคานลงเหลือ +210</p>
+
+  <!-- ============== 2 · ELEVATION ============== -->
+  <h2 class="sec stamp">2 · รูปด้านข้าง (ฉบับปรับขนาด)</h2>
+  <div class="plate" aria-label="รูปด้านข้างของเก้าอี้ฉบับปรับขนาด">
+    <span class="plate-label data">PLATE 7 — SIDE ELEVATION · XL (ด้านหน้าอยู่ซ้าย)</span>
+    <svg viewBox="0 0 720 620" role="img" aria-label="รูปด้านข้างของเก้าอี้ KEEL ฉบับเสริมโครงสร้าง: ชิ้นไม้หนาขึ้น ฐานโยกหนา ขาหน้าและเสาหลังเสียบลงฐานโยก มีคานยึดด้านข้างเพิ่มระหว่างขาหน้ากับเสาหลัง ที่นั่งไม้จริงแกะแอ่งขอบหน้าโค้ง คานพิงหลังดัดไอน้ำ และระบุขนาดที่นั่ง 465 และยอดคานพิงหลัง 685">
+      <line x1="36" y1="568" x2="690" y2="568" stroke="var(--ink)" stroke-width="2"/>
+      <g stroke="var(--ink-soft)" stroke-width="1" opacity=".5">
+        <line x1="100" y1="568" x2="88" y2="580"/><line x1="220" y1="568" x2="208" y2="580"/>
+        <line x1="340" y1="568" x2="328" y2="580"/><line x1="460" y1="568" x2="448" y2="580"/>
+        <line x1="560" y1="568" x2="548" y2="580"/>
+      </g>
+
+      <!-- rocker (beefier) -->
+      <path d="M92 520 Q290 510 488 520 L488 552 Q410 562 350 562 L230 562 Q160 562 92 552 Z"
+            fill="var(--teak)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M120 561 Q290 568 460 561" stroke="#4a3526" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <line x1="230" y1="561" x2="350" y2="561" stroke="var(--red)" stroke-width="4"/>
+
+      <!-- front leg (thicker) -->
+      <path d="M132 521 L154 250 L192 252 L168 521 Z" fill="var(--teak)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+
+      <!-- rear post (thicker, sculpted) -->
+      <path d="M410 520 C402 360 406 220 416 92 L450 96 C444 220 448 360 452 520 Z"
+            fill="var(--teak)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+
+      <!-- ADDED side stretcher (front leg <-> rear post) -->
+      <path d="M168 430 L432 426 L432 452 L168 456 Z" fill="var(--teak-deep)" stroke="var(--ink)" stroke-width="2.2"/>
+      <text class="data" x="300" y="445" text-anchor="middle" fill="var(--vellum)" font-size="12">คานยึดข้าง (เพิ่ม)</text>
+
+      <!-- side seat rail, deeper, saddled + waterfall -->
+      <path d="M168 206 C174 205 252 222 290 222 C328 222 402 210 426 208 L426 268
+               C402 277 328 284 290 284 C252 284 176 270 168 262 C164 248 165 218 168 206 Z"
+            fill="var(--teak)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- solid saddled seat hint -->
+      <path d="M176 214 C252 226 328 230 416 218" stroke="var(--teak-deep)" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+
+      <!-- steam-bent bow + thumb-pull -->
+      <path d="M404 88 C400 64 402 50 416 44 Q418 41 424 42 L427 45 Q420 60 418 76 C417 82 418 86 419 90 Z"
+            fill="var(--teak-deep)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+
+      <!-- cross-stretcher (section, lower) -->
+      <circle cx="432" cy="500" r="11" fill="var(--teak-deep)" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="424" y1="492" x2="440" y2="508" stroke="var(--vellum)" stroke-width="1.3"/>
+      <line x1="424" y1="508" x2="440" y2="492" stroke="var(--vellum)" stroke-width="1.3"/>
+
+      <!-- dims -->
+      <g stroke="var(--red)" fill="var(--red)" stroke-width="1.5">
+        <line x1="118" y1="568" x2="118" y2="206"/>
+        <line x1="110" y1="206" x2="176" y2="206" stroke-dasharray="4 4" stroke-width="1"/>
+        <path d="M118 568 L114 556 L122 556 Z" stroke="none"/><path d="M118 206 L114 218 L122 218 Z" stroke="none"/>
+        <line x1="662" y1="568" x2="662" y2="44"/>
+        <line x1="430" y1="44" x2="670" y2="44" stroke-dasharray="4 4" stroke-width="1"/>
+        <path d="M662 568 L658 556 L666 556 Z" stroke="none"/><path d="M662 44 L658 56 L666 56 Z" stroke="none"/>
+      </g>
+      <g class="data" fill="var(--red)" font-size="14">
+        <text x="98" y="392" transform="rotate(-90 98 392)" text-anchor="middle">SEAT 465</text>
+        <text x="680" y="306" transform="rotate(-90 680 306)" text-anchor="middle">BOW APEX 685</text>
+        <text x="290" y="602" text-anchor="middle">FLAT 120 · R2800 · STOPS ±3.5° · TRACK 560</text>
+      </g>
+      <g style="font-family:'Sukhumvit Set','Leelawadee UI','Noto Sans Thai',Tahoma,sans-serif" font-size="13" fill="var(--ink-soft)">
+        <text x="250" y="540">ฐานโยก (หนาขึ้น)</text>
+        <text x="488" y="300">เสาหลัง (หนา + แกะรูป)</text>
+        <text x="470" y="50">คานพิงหลัง — ดัดไอน้ำ</text>
+        <text x="180" y="540" transform="rotate(-78 180 540)">ขาหน้า</text>
+      </g>
+    </svg>
+    <div class="plate-foot data">ชิ้นไม้หนาขึ้นทุกชิ้น · เพิ่มคานยึดข้าง + คานขวาง (H-STRETCHER) · ฐานกว้างขึ้นเป็น TRACK 560</div>
+  </div>
+
+  <!-- ============== 3 · REINFORCE ============== -->
+  <h2 class="sec stamp">3 · เสริมขนาดชิ้นไม้สำหรับ 155 กก.</h2>
+  <p class="lead">ขยายหน้าตัดทุกชิ้นที่รับแรง และที่สำคัญคือ <span class="kf">เพิ่มระบบคานยึด</span> ทั้งสองข้างและขวางหลัง ทำเป็นตัว H — นี่คือสิ่งที่กันการบิดและกระจายแรงเอนหลังได้ดีที่สุด ขนาดที่เพิ่มถูกไล่สัดส่วนให้ยังดูสมส่วน ไม่เทอะทะ</p>
+  <table>
+    <caption>เสริมขนาดชิ้นไม้ — Mk III → ฉบับ XL</caption>
+    <thead><tr><th>ชิ้นส่วน</th><th>เดิม (มม.)</th><th>ปรับเป็น (มม.)</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>ฐานโยก</td><td class="old">44 × 55</td><td class="new">52 × 68</td><td>ประกบไม้หนาแล้วเลื่อย; ยาวขึ้นเผื่อกันคว่ำ</td></tr>
+      <tr><td>ขาหน้า</td><td class="old">38 × 34</td><td class="new">46 × 44</td><td>เดือยใหญ่ขึ้น ตอกสลัก</td></tr>
+      <tr><td>เสาหลัง</td><td class="old">42 × 42</td><td class="new">55 × 55</td><td>รับทั้งคานงัดเอนหลังและน้ำหนัก — สำคัญสุด</td></tr>
+      <tr><td>ราวที่นั่งด้านข้าง</td><td class="old">62 × 28</td><td class="new">72 × 34</td><td>ลึกขึ้น ดัดโก่งล่วงหน้า 2–3 มม.</td></tr>
+      <tr><td>ราวหน้า</td><td class="old">40 × 40</td><td class="new">46 × 46</td><td>—</td></tr>
+      <tr><td>ราวหลัง</td><td class="old">34 × 28</td><td class="new">40 × 34</td><td>ค้ำเสาหลังที่ระดับที่นั่ง</td></tr>
+      <tr><td>คานพิงหลัง (ดัดไอน้ำ)</td><td class="old">28→16</td><td class="new">34→20</td><td>หน้ากว้างขึ้น ~140; ไม้แอช/โอ๊ค</td></tr>
+      <tr><td>คานขวางหลัง</td><td class="old">32 × 30</td><td class="new">38 × 36</td><td>—</td></tr>
+      <tr class="grp"><td colspan="4">เพิ่มใหม่ — ระบบคานยึดตัว H</td></tr>
+      <tr><td>คานยึดด้านข้าง</td><td class="new" style="text-decoration:none">เพิ่ม ×2</td><td class="new">38 × 30</td><td>ระหว่างขาหน้า–เสาหลังแต่ละข้าง (ดูรูปด้าน)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============== 4 · JOINERY ============== -->
+  <h2 class="sec stamp">4 · ข้อต่อวิกฤต — เดือยเสาหลัง → ฐานโยก</h2>
+  <div class="twocol">
+    <div>
+      <p>นี่คือข้อต่อที่รับแรงงัดมากที่สุดเมื่อเอนหลัง ฉบับ XL ขยายเดือยและเสริมการยึด:</p>
+      <ol class="steps">
+        <li><b>เดือยกลมใหญ่ขึ้น</b> เป็น <b>Ø34 × ลึก 62 มม.</b> ตอกลิ่มซ่อน (foxtail) ขวางเสี้ยนไม้ฐานโยก ให้บานล็อกในก้นรูที่ผายไว้</li>
+        <li><b>ค้ำสามทาง:</b> เดือยล็อกที่ฐาน + ราวที่นั่งดึงเสาไปด้านหน้า + คานพิงหลังยึดเสาสองต้นไว้ด้วยกัน แรงงัดจึงไม่ลงข้อต่อเดียว</li>
+        <li><b>เสริมเหล็ก (แนะนำที่น้ำหนักนี้):</b> ฝังสลักเกลียว/threaded rod หรือเดือยเหล็กไว้ในเสา–ฐานโยกเป็นประกัน ซ่อนใต้ไม้อุด มองไม่เห็นแต่กันพลาด</li>
+        <li><b>ทางเลือกแบบมาลูฟ:</b> ทำข้อต่อซ้อนแกะรูป (sculpted lap) ทากาว + ขันสกรูหลายตัวแล้วอุดเดือยไม้ แข็งแรงพอกันและแกะให้ลื่นไหลได้</li>
+      </ol>
+    </div>
+    <div class="plate" style="margin-top:0">
+      <span class="plate-label data">DETAIL B-XL — เดือยเสาหลัง (ตัด)</span>
+      <svg viewBox="0 0 420 300" role="img" aria-label="ภาพตัดข้อต่อเสริม: เดือยกลมเส้นผ่านศูนย์กลาง 34 ลึก 62 ตอกลิ่มซ่อนในก้นรูที่ผาย พร้อมสลักเกลียวเหล็กเสริมซ่อนไว้ ฐานโยกหนา 68 พื้นรองหนังไม่ถูกเจาะทะลุ">
+        <rect x="150" y="36" width="96" height="120" rx="6" fill="var(--teak)" stroke="var(--ink)" stroke-width="2.2"/>
+        <path d="M168 156 L168 236 L228 236 L228 156 Z" fill="var(--teak)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="190" width="6" height="46" fill="var(--vellum)" stroke="var(--ink)" stroke-width="1"/>
+        <path d="M190 236 L206 236 L202 198 L194 198 Z" fill="#23282b"/>
+        <!-- steel rod -->
+        <rect x="174" y="60" width="7" height="174" fill="#7a7f84" stroke="var(--ink)" stroke-width="0.8"/>
+        <path d="M30 178 L390 178 L390 252 L30 252 Z" fill="#d6ccba" stroke="var(--ink)" stroke-width="2.2"/>
+        <g stroke="var(--ink-soft)" stroke-width="0.8" opacity=".5">
+          <line x1="60" y1="252" x2="92" y2="178"/><line x1="300" y1="252" x2="332" y2="178"/>
+        </g>
+        <path d="M168 178 L228 178 L236 246 L160 246 Z" fill="var(--vellum)" stroke="var(--ink)" stroke-width="1.6"/>
+        <rect x="30" y="252" width="360" height="8" fill="#4a3526"/>
+        <g class="data" font-size="11.5" fill="var(--red)">
+          <line x1="246" y1="200" x2="300" y2="196" stroke="var(--red)" stroke-width="1"/><text x="304" y="200">Ø34 · ลึก 62</text>
+          <line x1="181" y1="120" x2="300" y2="120" stroke="var(--red)" stroke-width="1"/><text x="304" y="124">สลักเหล็กเสริม</text>
+          <line x1="202" y1="220" x2="300" y2="232" stroke="var(--red)" stroke-width="1"/><text x="304" y="236">ลิ่มซ่อน foxtail</text>
+        </g>
+        <text class="data" x="34" y="278" fill="#4a3526" font-size="11">พื้นรองหนัง — ไม่เจาะทะลุ</text>
+      </svg>
+    </div>
+  </div>
+  <p class="note">ข้อต่ออื่น ๆ (ขา–ราว, คานพิงหลัง–เสา, คานยึด) ใช้มอร์ทิส–เดือยขยายขนาด เดือยหนา ~16 มม. ลึกขึ้น และเจาะเยื้องตอกสลัก (drawbore) ทุกจุดที่รับแรง · กาวสำหรับงานไม้สักให้ใช้ <b>อีพ็อกซี</b> และเช็ดผิวด้วยอะซิโตนก่อนเสมอ</p>
+
+  <!-- ============== 5 · CUT LIST ============== -->
+  <h2 class="sec stamp">5 · รายการตัดไม้ (ฉบับปรับขนาด)</h2>
+  <p class="lead">ที่น้ำหนักนี้ผมแนะนำชิ้นโครงสร้างเป็น <span class="kf">ไม้มะค่า (มะค่าโมง)</span> ซึ่งหนาแน่นแข็งแรงและหาได้ในไทย หรือไม้สักหน้าตัดใหญ่ตามนี้ก็ได้ คานพิงหลังเป็น <span class="kf">ไม้แอช/โอ๊ค</span> (ไม้สักดัดไอน้ำไม่ได้) เผื่อไม้ราว <b>18–22 บอร์ดฟุต</b> (มะค่า/สัก) + ~3 บอร์ดฟุต (แอช) — ถ้าทำที่นั่งไม้จริงเผื่อเพิ่มอีก ~3–4 บอร์ดฟุต</p>
+  <table>
+    <caption>รายการตัดไม้ — XL · 180 ซม. / 155 กก.</caption>
+    <thead><tr><th>ชิ้นส่วน</th><th>จำนวน</th><th>ขนาดสำเร็จ ย × ก × ห (มม.)</th><th>ไม้ / หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>ฐานโยก</td><td class="q">2</td><td class="dim">~540 × 52 × 68</td><td>มะค่า/สัก; ประกบ 2–3 แผ่นแล้วเลื่อยโค้ง</td></tr>
+      <tr><td>ขาหน้า</td><td class="q">2</td><td class="dim">~440 × 46 × 44</td><td>มะค่า/สัก; เอน 5°</td></tr>
+      <tr><td>เสาหลัง</td><td class="q">2</td><td class="dim">~670 × 55 × 55</td><td>มะค่า/สัก; แกะโค้งรับเอว; เดือยกลมที่ฐาน</td></tr>
+      <tr><td>ราวที่นั่งข้าง</td><td class="q">2</td><td class="dim">~450 × 72 × 34</td><td>มะค่า/สัก; แกะแอ่ง ดัดโก่งล่วงหน้า ขอบหน้าโค้ง R20</td></tr>
+      <tr><td>ราวหน้า</td><td class="q">1</td><td class="dim">~580 × 46 × 46</td><td>มะค่า/สัก (ยาวขึ้นตามที่นั่งกว้าง 540)</td></tr>
+      <tr><td>ราวหลัง</td><td class="q">1</td><td class="dim">~580 × 40 × 34</td><td>มะค่า/สัก</td></tr>
+      <tr><td>คานยึดด้านข้าง</td><td class="q">2</td><td class="dim">~430 × 38 × 30</td><td>มะค่า/สัก; ระบบ H</td></tr>
+      <tr><td>คานขวางหลัง</td><td class="q">1</td><td class="dim">~580 × 38 × 36</td><td>มะค่า/สัก; เดือยตอกลิ่ม</td></tr>
+      <tr><td>คานพิงหลัง</td><td class="q">1</td><td class="dim">~640 × 140 × 34→20</td><td><b>แอช/โอ๊ค</b> ดัดไอน้ำ แล้วเรียวปลาย</td></tr>
+      <tr class="grp"><td colspan="4">ที่นั่ง (เลือกแบบ — ดูหมวด 6)</td></tr>
+      <tr><td>ที่นั่งไม้จริงแกะแอ่ง <i>(แนะนำ)</i></td><td class="q">1</td><td class="dim">~540 × 440 × 30</td><td>มะค่า/สัก ประกบแผ่น แล้วแกะแอ่งรับสะโพก</td></tr>
+      <tr><td>หรือ ที่นั่งสาน + วัสดุ</td><td class="q">—</td><td class="dim">เชือก 4 มม.</td><td>เชือกกระดาษเดนิชเส้นหนา + ตะปูตัว L ~90 ตัว</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============== 6 · SEAT ============== -->
+  <h2 class="sec stamp">6 · ที่นั่ง — ไม้จริง (แนะนำ) หรือสาน</h2>
+  <p>สำหรับ 155 กก. ผม <span class="kf">แนะนำที่นั่งไม้จริงแกะแอ่ง</span> แบบมาลูฟ: ประกบไม้เป็นแผ่นหนา ~30 มม. แล้วแกะเป็นแอ่งรับสะโพก ขอบหน้าโค้งน้ำตก แข็งแรงทนแรงกระแทกได้ดีมาก นั่งนาน ๆ สบาย และแทบไม่ต้องบำรุง — ตรงนี้คือเหตุผลที่โมเดล STL ก่อนหน้าทำที่นั่งทึบไว้</p>
+  <p>ถ้าต้องการ <b>ที่นั่งสาน</b> เพื่อความเบาและสวยแบบเดนิช ทำได้ แต่ที่น้ำหนักนี้ต้องยอมรับเงื่อนไข: ใช้ <b>เชือกหนา 4 มม.</b> สานให้แน่นชิด, ราวที่นั่งต้องลึก 72 มม. ตามสเปก, และ <b>อายุการสานสั้นลง</b> ต้องสานใหม่บ่อยกว่าปกติ (อาจ 3–5 ปี) ข้อดีคือเปลี่ยนได้โดยไม่แตะเนื้อไม้</p>
+  <p class="note">วิธีสานเชือกเดนิช (ขึงเส้นยืนหน้า–หลัง แล้วสานเส้นขวางสลับขึ้น–ลง ดึงตึงเท่ากันทุกเส้น เก็บมุมแบบซองจดหมาย) ใช้หลักเดียวกับเก้าอี้ Wegner — ศึกษาเพิ่มได้ทั่วไป</p>
+
+  <!-- ============== 7 · BUILD ============== -->
+  <h2 class="sec stamp">7 · ลำดับการสร้าง</h2>
+  <ol class="steps">
+    <li><b>เตรียมไม้และฐานโยก:</b> ประกบไม้หนาทำบล็อกฐานโยก เสี้ยนไปตามยาว แล้วเลื่อยสายพานเป็นโค้ง R2800; ทำส่วนแบน 120 มม. กลางฐาน, แกะร่องรับหนังพื้น, ทำผิวหน้าสัมผัสให้เรียบ</li>
+    <li><b>ไสชิ้นไม้ทั้งหมดตามขนาด XL:</b> แกะโค้งรับเอวที่เสาหลังตอนนี้ ขณะหน้าอ้างอิงยังตรงสำหรับเข้าข้อต่อ</li>
+    <li><b>ดัดคานพิงหลังด้วยไอน้ำ:</b> ต่อกล่องไอน้ำง่าย ๆ นึ่งไม้แอชราว 1 ชม. ต่อความหนา 25 มม. ดัดบนแม่แบบโค้ง ทิ้งให้คงรูปและแห้งก่อนค่อยเรียวปลาย (หรือแกะคานจากไม้ตันถ้าไม่อยากนึ่ง)</li>
+    <li><b>ทำข้อต่อ:</b> เจาะรูเดือยฐานโยก + ทำเดือยกลมตีนเสาพร้อมลิ่มซ่อน (Detail B-XL) ฝังสลักเหล็กเสริม; ทำมอร์ทิส–เดือยสำหรับขา ราว คานยึด และคานพิงหลัง; ประกอบลองแห้งทั้งตัวแล้วทำเครื่องหมาย</li>
+    <li><b>ประกอบทากาวตามลำดับ:</b> (ก) ฐานโยก + ขาหน้า + เสาหลัง แต่ละข้าง = สองฝั่ง; (ข) ใส่คานยึดด้านข้าง + ราวที่นั่งข้างให้แต่ละฝั่ง; (ค) เชื่อมสองฝั่งด้วยราวหน้า ราวหลัง และคานขวาง ในการอัดครั้งเดียว; (ง) ตอกคานพิงหลังที่ตอกลิ่มเป็นขั้นสุดท้าย; ตอกสลัก drawbore แล้วเกลาเก็บงาน</li>
+    <li><b>แกะขึ้นรูปและเก็บผิว:</b> แกะแอ่งราวที่นั่ง/ที่นั่งไม้, โค้งน้ำตกขอบหน้า, เกลาจุดต่อขา–เสาให้ลื่นไหลแบบมาลูฟ, แกะร่องนิ้วบนสันคานพิงหลัง; ขัด 80→220</li>
+    <li><b>ลงน้ำมันเคลือบ:</b> สูตรน้ำมัน–แว็กซ์แบบมาลูฟ (น้ำมันลินสีดต้ม + น้ำมันทัง + โพลียูรีเทนเงาด้าน อย่างละเท่ากัน เช็ดบาง ทิ้งซึม เช็ดออก 3–4 รอบ แล้วลงแว็กซ์ผสมขี้ผึ้ง) เหมาะกับทั้งไม้สัก/มะค่า/แอช และเติมใหม่ง่ายในอากาศชื้นกรุงเทพฯ; ลงไม้ให้เสร็จ <b>ก่อน</b> สานที่นั่ง</li>
+    <li><b>ติดพื้นหนังและที่นั่ง:</b> ติดหนังพื้นใต้ฐานโยก, ใส่ที่นั่งไม้จริงหรือสานเชือกเป็นขั้นสุดท้าย; ตั้งความสูงเดือยคานพิงหลังให้ยอดตรงเอวคุณพอดี (~+220)</li>
+  </ol>
+
+  <!-- ============== 8 · CAUTIONS ============== -->
+  <h2 class="sec stamp">8 · ข้อควรระวัง</h2>
+  <p><span class="kf">น้ำหนัก/ความปลอดภัย</span> — over-build ข้อต่อตีนเสา ทดลองนั่งกดทดสอบก่อนใช้จริง; ฐานกว้าง 560 และตัวหยุด ±3.5° พร้อมปลายฐานเผื่อยาวกันคว่ำ สำคัญมากเมื่อโยกด้วยน้ำหนักมาก ทิศที่อันตรายคือเอนไปข้างหลัง อย่าตัดปลายฐานหลังให้สั้น</p>
+  <p><span class="kf">กาว/ไม้สัก</span> — ลามิเนต/ข้อต่อไม้สักใช้อีพ็อกซีเสมอ และเช็ดอะซิโตนก่อนทากาว เพราะน้ำมันในไม้สักทำให้กาวทั่วไปไม่ติด · <span class="kf">การยืดหดของไม้</span> — เรียงเสี้ยนให้สม่ำเสมอ อย่าอัดข้อต่อแน่นจนไม้ขยับไม่ได้ · <span class="kf">ฝุ่นไม้</span> — มะค่าและสักเป็นสารระคายเคือง ใส่หน้ากากและดูดฝุ่นตลอดตอนขัด/แกะ</p>
+
+  <footer class="data">
+    <span>KEEL XL · ฉบับปรับขนาด · แผ่นที่ 07 · เขียนโดย CLAUDE</span>
+    <span>มะค่า/สัก · แอชดัดไอน้ำ · หนัง · ออกแบบเผื่อ ~300 กก.</span>
+  </footer>
+</div>
+</body>
+</html>
